@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MeowRolls — Mimi's Cozy Cinnamon Rolls</title>
+
+  <!-- Quicksand font -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-beige: #F9E8D9;
+      --warm-brown: #B57A50;
+      --soft-pink: #FADADD;
+      --muted-gray: #9B9B9B;
+      --white: #ffffff;
+      --text-dark: #2b2b2b;
+      --card-shadow: 0 8px 20px rgba(181,122,80,0.08);
+      --radius: 14px;
+      --max-width: 1000px;
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Quicksand',system-ui,Arial,Helvetica,sans-serif;
+      background-color:var(--bg-beige);
+      color:var(--text-dark);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Pattern background — replace background-pattern.png with your image */
+    .pattern-bg{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      background-image: url('background-pattern.png');
+      background-repeat:repeat;
+      background-size: 320px;
+      opacity: 1;
+      filter: saturate(.9) contrast(.98);
+    }
+
+    /* soft overlay to keep text readable */
+    .overlay{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      background: linear-gradient(180deg, rgba(249,232,217,0.85), rgba(249,232,217,0.95));
+      backdrop-filter: blur(0.3px);
+    }
+
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      padding:28px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:12px;
+      padding-top:18px;
+    }
+
+    .logo {
+      width:120px;
+      height:120px;
+      object-fit:contain;
+      border-radius:30px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.25));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: var(--card-shadow);
+      animation: logoFade .9s ease-out both;
+    }
+
+    @keyframes logoFade{
+      from { transform: translateY(10px) scale(.98); opacity:0; }
+      to { transform: translateY(0) scale(1); opacity:1; }
+    }
+
+    .hero-line{
+      font-size:18px;
+      text-align:center;
+      max-width:760px;
+      color:var(--text-dark);
+      margin: 6px 0 18px;
+      font-weight:600;
+    }
+    .tagline{
+      font-size:14px;
+      color:var(--muted-gray);
+      text-align:center;
+      margin-bottom:18px;
+    }
+
+    /* About card */
+    .about {
+      background: rgba(255,255,255,0.85);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--card-shadow);
+      margin-bottom:22px;
+      text-align:center;
+    }
+    .about p { margin:0; font-size:15px; color:var(--text-dark); }
+
+    /* Menu */
+    .menu {
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+      margin-top:6px;
+      margin-bottom:28px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, #fff, rgba(250,245,240,0.95));
+      border-radius:12px;
+      padding:18px;
+      text-align:center;
+      box-shadow: var(--card-shadow);
+      transition: transform .22s ease, box-shadow .22s ease;
+      border: 1px solid rgba(181,122,80,0.06);
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 18px 34px rgba(181,122,80,0.12); }
+
+    .roll-icon{
+      width:72px;
+      height:72px;
+      margin:0 auto 12px;
+      border-radius: 18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(180deg, var(--soft-pink), #fff);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    .card h3{ margin:0; font-size:18px; color:var(--warm-brown); font-weight:700; }
+    .card p{ margin:8px 0 0; font-size:13.5px; color:var(--muted-gray); }
+
+    /* Footer */
+    footer{
+      margin-top:6px;
+      padding:18px;
+      text-align:center;
+      color:var(--muted-gray);
+    }
+
+    .contacts{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      align-items:center;
+      margin:8px 0 12px;
+      flex-wrap:wrap;
+    }
+
+    .contact-item{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      background: rgba(255,255,255,0.9);
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(0,0,0,0.04);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+      font-size:14px;
+      color:var(--text-dark);
+    }
+
+    .signature{
+      font-size:13px;
+      color: var(--muted-gray);
+      margin-top:10px;
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .menu{ grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width:620px){
+      .container{ padding:18px; }
+      .logo{ width:98px; height:98px; }
+      .menu{ grid-template-columns: 1fr; }
+      .hero-line{ font-size:16px; }
+    }
+
+    /* small decorative separators */
+    .sep{ height:1px; width: 110px; margin:12px auto; background: linear-gradient(90deg, transparent, rgba(181,122,80,0.25), transparent); border-radius:2px; }
+
+  </style>
+</head>
+<body>
+
+  <div class="pattern-bg" aria-hidden="true"></div>
+  <div class="overlay" aria-hidden="true"></div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <div class="logo" role="img" aria-label="MeowRolls logo">
+        <!-- Replace with your logo image file -->
+        <img src="logo-enhanced.png" alt="MeowRolls logo" style="width:86%; height:86%; object-fit:contain; border-radius:12px;">
+      </div>
+
+      <h1 class="hero-line">Meow you doing, bun lovers? Welcome to <strong>MeowRolls</strong> — where cinnamon rolls meet cat souls.</h1>
+      <div class="tagline">Cinnamon rolls baked by Mimi — cozy, sweet, and a little purr-fect. 🐾</div>
+    </header>
+
+    <!-- About -->
+    <main>
+      <section class="about" aria-labelledby="about-title">
+        <h2 id="about-title" style="font-size:16px; margin:0 0 8px 0; color:var(--warm-brown)">A cozy little bakery for cat lovers</h2>
+        <p>Baked with love by Mimi, MeowRolls is a tiny, warm corner for people who think cinnamon rolls and purrs make the world better. Each swirl is hand-rolled and sprinkled with a little whisker magic — perfect for cat-cuddlers & sugar-dreamers alike.</p>
+      </section>
+
+      <div class="sep" role="separator" aria-hidden="true"></div>
+
+      <!-- Menu -->
+      <section aria-labelledby="menu-title">
+        <h2 id="menu-title" style="text-align:center; color:var(--warm-brown); margin:8px 0 14px; font-size:20px;">Our Menu</h2>
+
+        <div class="menu" role="list">
+
+          <!-- Classic -->
+          <article class="card" role="listitem" aria-labelledby="classic-title">
+            <div class="roll-icon" aria-hidden="true">
+              <!-- simple roll svg -->
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2.5c2 0 4 1 5.5 2.5S20 9.5 20 12s-1.5 4.5-2.5 5.5S14 20 12 20s-4-1.5-5.5-2.5S4 14.5 4 12s1.5-4.5 2.5-5.5S10 2.5 12 2.5z" stroke="#B57A50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 12c1.2-1.2 2.8-1.2 4 0" stroke="#B57A50" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 id="classic-title">Classic Whisker Roll</h3>
+            <p>The timeless swirl of cinnamon & sugar, crowned with creamy white topping — a gentle, sweet hug in every bite.</p>
+          </article>
+
+          <!-- Chocolate -->
+          <article class="card" role="listitem" aria-labelledby="choco-title">
+            <div class="roll-icon" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 3c2.5 0 4.8 1.2 6.1 2.9C20 8.1 20.8 9.9 20.8 12c0 2.1-.8 3.9-2.7 6.1C16.8 20.8 14.5 22 12 22s-4.8-1.2-6.1-2.9C4 15.9 3.2 14.1 3.2 12c0-2.1.8-3.9 2.7-6.1C7.2 4.2 9.5 3 12 3z" stroke="#6b3f2b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9.5 12.5c.9-.9 2.1-.9 3 0" stroke="#6b3f2b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 id="choco-title">ChocoPaw Roll</h3>
+            <p>Rich cacao blended with cinnamon & velvety chocolate drizzle — for the chocoholics with a soft spot for paws.</p>
+          </article>
+
+          <!-- Coffee -->
+          <article class="card" role="listitem" aria-labelledby="coffee-title">
+            <div class="roll-icon" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M8 7h8a3 3 0 0 1 0 6H8" stroke="#5b3b2a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 12v2a5 5 0 0 0 5 5h4" stroke="#5b3b2a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 id="coffee-title">Caffé Meow</h3>
+            <p>A bold coffee-kissed roll with a warm cinnamon heart — perfect for morning purrs and espresso enthusiasts.</p>
+          </article>
+
+        </div> <!-- .menu -->
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="contacts" aria-label="contact information">
+        <div class="contact-item" title="WhatsApp & Telegram">
+          <!-- phone / chat icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.1A9 9 0 1 0 11 21l-1.2.3a1 1 0 0 1-1.1-1.1L9 19a9 9 0 0 0 12-6.9z" stroke="#B57A50" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          <span>+213 667 250 810</span>
+        </div>
+
+        <a class="contact-item" href="https://instagram.com/meow_rolls" target="_blank" rel="noopener" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#B57A50" stroke-width="1.2"/><circle cx="12" cy="12" r="3.2" stroke="#B57A50" stroke-width="1.2"/><path d="M17.5 6.5h.01" stroke="#B57A50" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span>@meow_rolls</span>
+        </a>
+      </div>
+
+      <div class="signature">Made with love (and a little mischief) by Mimi. 🧁🐾</div>
+
+      <div style="margin-top:10px; font-size:12px; color:rgba(43,43,43,0.55)">© <span id="yr"></span> MeowRolls</div>
+    </footer>
+
+  </div>
+
+  <script>
+    // set current year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // small accessibility: reduce motion if user prefers
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(prefersReduced){
+      document.documentElement.style.scrollBehavior = 'auto';
+    } else {
+      document.documentElement.style.scrollBehavior = 'smooth';
+    }
+  </script>
+</body>
+</html>
